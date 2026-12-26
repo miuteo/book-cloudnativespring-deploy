@@ -1,0 +1,22 @@
+filebeat.autodiscover:
+  providers:
+    - type: docker
+      templates:
+        - condition:
+            equals:
+              docker.container.labels.collect_logs: "true"
+          config:
+            - type: filestream
+              id: app-${data.docker.container.id}
+              paths:
+                - /var/lib/docker/containers/${data.docker.container.id}/*.log
+              parsers:
+                - container: ~
+                - ndjson:
+                    target: ""
+                    overwrite_keys: true
+                    add_error_key: true
+                    expand_keys: true
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]
