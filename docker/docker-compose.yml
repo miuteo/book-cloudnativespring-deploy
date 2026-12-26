@@ -51,6 +51,7 @@ services:
       - BPL_JVM_THREAD_COUNT=50
       - DB_HOSTNAME=polar-postgres
       - CONFIG_HOSTNAME=config-service
+      - LOGGING_STRUCTURED_FORMAT_CONSOLE=ecs
   authserver:
     depends_on:
       polar-postgres:
